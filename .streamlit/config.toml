@@ -1,11 +1,11 @@
 [theme]
-base = "dark"
+base = "light"
 primaryColor = "#f43f5e"
-backgroundColor = "#0b1220"
-secondaryBackgroundColor = "#141c2f"
-textColor = "#e2e8f0"
-linkColor = "#38bdf8"
-borderColor = "#243049"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f6f8fa"
+textColor = "#1f2328"
+linkColor = "#0284c7"
+borderColor = "#d0d7de"
 font = "'Mukta', sans-serif:https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600&display=swap"
 baseFontSize = 15
 baseRadius = "12px"
@@ -14,19 +14,19 @@ showWidgetBorder = true
 showSidebarBorder = true
 linkUnderline = false
 
-redColor = "#f43f5e"
-orangeColor = "#f59e0b"
-yellowColor = "#eab308"
-greenColor = "#22c55e"
-blueColor = "#38bdf8"
-violetColor = "#a855f7"
+redColor = "#dc2626"
+orangeColor = "#d97706"
+yellowColor = "#ca8a04"
+greenColor = "#16a34a"
+blueColor = "#0284c7"
+violetColor = "#9333ea"
 grayColor = "#64748b"
 
 [theme.sidebar]
-backgroundColor = "#0f1626"
-secondaryBackgroundColor = "#141c2f"
-textColor = "#e2e8f0"
-borderColor = "#243049"
+backgroundColor = "#f6f8fa"
+secondaryBackgroundColor = "#eaeef2"
+textColor = "#1f2328"
+borderColor = "#d0d7de"
 primaryColor = "#f43f5e"
 
 [client]

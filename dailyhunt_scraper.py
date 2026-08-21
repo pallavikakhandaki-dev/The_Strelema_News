@@ -394,3 +394,49 @@ def fetch_dailyhunt_politics():
         print(f"[ERROR] Dailyhunt Fetch Error: {e}")
 
     return articles
+
+def fetch_article_full_text(url, max_chars=4000, timeout=6):
+    """
+    Best-effort extraction of the complete article body from its Dailyhunt
+    detail page — the same text a reader would see by opening the link.
+
+    Generic <p>-tag extraction (drops script/style/nav/footer/ads first, then
+    filters out short boilerplate lines) since article pages vary by
+    publisher. Returns "" on any failure so callers can fall back gracefully.
+    """
+    if not url:
+        return ""
+
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/120.0.0.0 Safari/537.36"
+        ),
+        "Accept-Language": "mr-IN,mr;q=0.9,en-US;q=0.8,en;q=0.7",
+    }
+
+    try:
+        response = requests.get(url, headers=headers, timeout=timeout)
+        if response.status_code != 200:
+            return ""
+
+        soup = BeautifulSoup(response.text, "html.parser")
+        for tag in soup(["script", "style", "nav", "header", "footer", "aside", "form", "noscript"]):
+            tag.decompose()
+
+        paragraphs = [clean_text(p.get_text(" ", strip=True)) for p in soup.find_all("p")]
+        paragraphs = [p for p in paragraphs if len(p) > 40]
+
+        text = clean_text(" ".join(paragraphs))
+        if not text:
+            return ""
+
+        if len(text) > max_chars:
+            text = text[:max_chars].rsplit(" ", 1)[0] + "…"
+
+        return text
+
+    except Exception as e:
+        print(f"[WARN] Article full-text fetch failed for {url}: {e}")
+        return ""
