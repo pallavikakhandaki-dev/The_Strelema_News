@@ -1,0 +1,34 @@
+[theme]
+base = "dark"
+primaryColor = "#f43f5e"
+backgroundColor = "#0b1220"
+secondaryBackgroundColor = "#141c2f"
+textColor = "#e2e8f0"
+linkColor = "#38bdf8"
+borderColor = "#243049"
+font = "'Mukta', sans-serif:https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600&display=swap"
+baseFontSize = 15
+baseRadius = "12px"
+buttonRadius = "10px"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = false
+
+redColor = "#f43f5e"
+orangeColor = "#f59e0b"
+yellowColor = "#eab308"
+greenColor = "#22c55e"
+blueColor = "#38bdf8"
+violetColor = "#a855f7"
+grayColor = "#64748b"
+
+[theme.sidebar]
+backgroundColor = "#0f1626"
+secondaryBackgroundColor = "#141c2f"
+textColor = "#e2e8f0"
+borderColor = "#243049"
+primaryColor = "#f43f5e"
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = true
